@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+.env
+.DS_Store
+
+# Generated demo outputs
+outputs/
+**/outputs/
+*.mp4
+*.avi
+*.mov
+
+# Local editor files
+.vscode/
+.idea/

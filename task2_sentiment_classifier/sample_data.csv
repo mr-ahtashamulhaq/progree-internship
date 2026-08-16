@@ -1,0 +1,25 @@
+text,label
+"The support team solved my problem quickly",positive
+"I love the clean design and fast response",positive
+"This product works exactly as promised",positive
+"The update made the application much better",positive
+"Excellent service and a friendly experience",positive
+"The results are accurate and pleasantly clear",positive
+"I am impressed by the smooth installation",positive
+"The feature is useful, reliable, and easy to learn",positive
+"The order arrived late and the box was damaged",negative
+"The application crashes whenever I try to save",negative
+"Customer service ignored my messages",negative
+"This is confusing, slow, and frustrating",negative
+"The new version removed a feature I needed",negative
+"The instructions are incomplete and difficult",negative
+"The results are inaccurate and disappointing",negative
+"I regret buying this unreliable product",negative
+"The package arrived this morning",neutral
+"The meeting is scheduled for Friday afternoon",neutral
+"The report contains three sections",neutral
+"The device is available in two colors",neutral
+"The account has been updated successfully",neutral
+"The train leaves at eight o'clock",neutral
+"The dashboard displays the monthly total",neutral
+"The document was sent to the project group",neutral

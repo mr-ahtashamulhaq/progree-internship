@@ -1,0 +1,10 @@
+# Core numerical and plotting stack
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+
+# Task 2: text classification
+scikit-learn>=1.2
+
+# Task 4: OpenCV image and video processing
+opencv-python-headless>=4.8
