@@ -72,7 +72,7 @@ The default experiment uses the deterministic generator in `object_detector.py`.
 Run the experiment with:
 
 ```bash
-cd task4_object_detector
+cd task-4-object-detector
 python3 demo.py --output-dir outputs --max-frames 24
 ```
 

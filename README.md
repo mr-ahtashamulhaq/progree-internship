@@ -1,80 +1,96 @@
-# Progree Internship — Artificial Intelligence Tasks
+# Progree Internship AI Tasks
 
-A focused, reproducible implementation of **Tasks 2–4** from the Artificial Intelligence internship brief. Task 1 was intentionally excluded as requested. Each completed task is isolated in its own folder, includes task-specific documentation, and exposes a runnable demonstration plus automated tests where appropriate.
+This repository contains Tasks 2, 3, and 4 from the internship brief. Task 1 is not included, as requested.
 
-> The repository is designed to be understandable before it is executed: each task README explains the method, assumptions, command-line interface, outputs, and extension path.
+Each task has its own folder. Each folder contains source code, a demo, and a task README.
 
 ## Project map
 
-| Folder | Internship task | Main deliverable |
+| Folder | Task | Main result |
 |---|---|---|
-| [`task2_sentiment_classifier`](task2_sentiment_classifier/) | Intelligent Multi-Class Natural Language Text Sentiment Classifier | TF-IDF + balanced logistic regression with F1 metrics and a confusion matrix |
-| [`task3_pathfinding_agent`](task3_pathfinding_agent/) | Heuristic Graph Pathfinding Agent Search Engine | A\*, Dijkstra, and tabular Q-learning with path, runtime, and expansion metrics |
-| [`task4_object_detector`](task4_object_detector/) | Computer Vision Object Detector and Frame-by-Frame Segmentation Pipeline | OpenCV filtering, adaptive thresholding, contour detection, tracking, overlays, and whitepaper |
-| [`tests`](tests/) | Cross-task regression tests | Seven deterministic unit tests covering the implemented behaviors |
+| [`task-2-sentiment-classifier`](task-2-sentiment-classifier/) | Multi-class text sentiment classifier | TF-IDF features, logistic regression, F1 scores, and a confusion matrix |
+| [`task-3-pathfinding-agent`](task-3-pathfinding-agent/) | Grid pathfinding search engine | A*, Dijkstra, and Q-learning with path and search metrics |
+| [`task-4-object-detector`](task-4-object-detector/) | Video object detector and tracker | OpenCV filtering, shape detection, tracking, overlays, and frame metrics |
 
-## Why this structure
+## Install the project
 
-The project keeps the three tasks independent so that a reviewer can run or replace one solution without changing the others. Shared project configuration is limited to the dependency file, ignore rules, and the test suite. Generated files are written to task-local `outputs/` directories and are excluded from version control.
-
-The implementations favor transparent baselines. Task 2 uses a classical sparse text representation and an interpretable linear classifier. Task 3 makes the difference between informed and uninformed graph search measurable. Task 4 uses OpenCV image-processing primitives instead of hiding the full workflow behind a large checkpoint download. Each baseline includes a clear upgrade path for larger datasets, weighted graphs, neural embeddings, YOLO-style detection, or stronger multi-object tracking.
-
-## Quick start
-
-Create an isolated environment and install the dependencies:
+Create a virtual environment.
 
 ```bash
-git clone https://github.com/mr-ahtashamulhaq/progree-internship.git
-cd progree-internship
 python3 -m venv .venv
+```
+
+Activate the environment.
+
+```bash
 source .venv/bin/activate
+```
+
+Install the Python packages.
+
+```bash
 pip install -r requirements.txt
 ```
 
-Run the full regression suite:
+## Use the demos
+
+Use the Task 2 demo.
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 task-2-sentiment-classifier/demo.py \
+  --csv task-2-sentiment-classifier/sample_data.csv \
+  --output-dir task-2-sentiment-classifier/outputs
 ```
 
-Run the individual demonstrations:
+Use the Task 3 demo.
 
 ```bash
-python3 task2_sentiment_classifier/demo.py \
-  --csv task2_sentiment_classifier/sample_data.csv \
-  --output-dir task2_sentiment_classifier/outputs
+python3 task-3-pathfinding-agent/demo.py \
+  --output-dir task-3-pathfinding-agent/outputs
+```
 
-python3 task3_pathfinding_agent/demo.py \
-  --output-dir task3_pathfinding_agent/outputs
+Use the Task 4 demo.
 
-python3 task4_object_detector/demo.py \
-  --output-dir task4_object_detector/outputs \
+```bash
+python3 task-4-object-detector/demo.py \
+  --output-dir task-4-object-detector/outputs \
   --max-frames 24
 ```
 
-## Outputs
+## Output files
 
-The sentiment demo writes a JSON evaluation summary and a confusion-matrix image. The pathfinding demo writes comparable algorithm metrics and a side-by-side path plot. The computer-vision demo writes an annotated MP4, frame-level CSV telemetry, and an aggregate JSON summary. These outputs make the implementations easy to inspect without changing source code.
+The Task 2 demo writes `metrics.json` and `confusion_matrix.png`.
 
-| Task | Representative generated files |
-|---|---|
-| Task 2 | `metrics.json`, `confusion_matrix.png` |
-| Task 3 | `metrics.json`, `paths.png` |
-| Task 4 | `annotated_demo.mp4`, `frame_metrics.csv`, `summary.json` |
+The Task 3 demo writes `metrics.json` and `paths.png`.
 
-## Quality checks
+The Task 4 demo writes an annotated video, `frame_metrics.csv`, and `summary.json`.
 
-The automated suite verifies three-class classifier training, input validation, equal-cost A\* and Dijkstra paths, Q-learning success on a small map, unreachable-goal behavior, synthetic object detection, persistent track IDs, and invalid-frame handling. The built-in corpora and synthetic frames are smoke-test fixtures; real evaluation should use a larger labeled dataset or representative video clips.
+Generated output folders are not part of the Git history. The `.gitignore` file excludes them.
 
-## Implementation highlights
+## Validation
 
-| Concern | Solution |
-|---|---|
-| Reproducibility | Fixed random seeds for text splitting and Q-learning; deterministic synthetic vision frames |
-| Observability | JSON and CSV metrics plus visual plots and annotated video |
-| Robustness | Input validation for CSV columns, grid symbols, endpoints, image dimensions, and algorithm parameters |
-| Extensibility | Small reusable modules with public functions and dataclasses rather than notebook-only code |
-| Documentation | Root README, one README per task, and a detailed Task 4 whitepaper |
+Use the three demo commands to validate the main workflows.
+
+Use Python compilation to find syntax errors.
+
+```bash
+python3 -m compileall -q \
+  task-2-sentiment-classifier \
+  task-3-pathfinding-agent \
+  task-4-object-detector
+```
+
+The sample data and synthetic video frames provide repeatable smoke checks. Use larger data sets and real video clips for full evaluation.
+
+## Design choices
+
+Task 2 uses a TF-IDF vectorizer and a balanced logistic regression classifier. The classifier reports a score for each sentiment class.
+
+Task 3 compares informed search, uniform-cost search, and reinforcement learning. Each result contains the path, step count, expanded-node count, runtime, and success state.
+
+Task 4 uses Gaussian filtering, adaptive thresholding, contour analysis, and nearest-centroid tracking. The pipeline also writes frame-level metrics.
+
+The task folders use hyphens in their names. Python demo files use local module imports from their own folders.
 
 ## References
 
@@ -85,4 +101,4 @@ The automated suite verifies three-class classifier training, input validation, 
 [5]: https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html "OpenCV thresholding"
 [6]: https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html "OpenCV shape analysis"
 
-The project draws on the public documentation for [TF-IDF text features][1], [classification evaluation][2], [A\* search][3], [Q-learning][4], and the OpenCV [thresholding][5] and [shape-analysis][6] APIs. See each task folder for more focused references.
+The project uses the methods described in the public references for text features [1], model evaluation [2], A* search [3], Q-learning [4], OpenCV thresholding [5], and OpenCV shape analysis [6].
